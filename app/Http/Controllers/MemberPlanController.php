@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 class MemberPlanController extends Controller
 {
     public function addform(){
-        
         return view('admin.Plan.addplan');
        }
     
@@ -79,7 +78,6 @@ class MemberPlanController extends Controller
         public function listplan(Request $request){
     
             $member_plan=member_plan::paginate(5);
-           
             return view('admin.Plan.listplan',compact('member_plan'));
         }
     

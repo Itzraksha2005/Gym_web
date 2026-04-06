@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('phone');
             $table->string('join_date');
             $table->string('expiry_date');
+            $table->string('trainer_id')->nullable();
             $table->string('password')->nullable();
             $table->enum('role',['self_added','admin_added']);
             $table->enum('status', ['active', 'inactive', 'expired']);

@@ -94,6 +94,16 @@
 					<li class="nav-item">
 						<a class="nav-link" href="team.html">Team</a>
 					</li>
+
+					@if(session('id'))
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url('profile') }}">Profile</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url('userlogout') }}">Logout</a>
+    </li>
+@endif
 					<li class="nav-item me-0">
 						<a class="nav-link btn" href="{{ url('register') }}">Register</a>
 					</li>
@@ -124,7 +134,30 @@
 
 
 
+    <!-- 🔥 Breadcrumb Section -->
+	<!-- <div class="container mt-3">
+    <nav>
+        <ol class="breadcrumb bg-transparent p-0">
 
+            @foreach ($breadcrumbs ?? [] as $breadcrumb)
+
+                @if ($loop->last)
+                    <li class="breadcrumb-item active text-white">
+                        {{ $breadcrumb['name'] }}
+                    </li>
+                @else
+                    <li class="breadcrumb-item">
+                        <a href="{{ $breadcrumb['url'] }}" class="text-light text-decoration-none">
+                            {{ $breadcrumb['name'] }}
+                        </a>
+                    </li>
+                @endif
+
+            @endforeach
+
+        </ol>
+    </nav>
+</div> -->
 
 
     @yield('content')

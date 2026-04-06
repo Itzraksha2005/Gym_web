@@ -87,7 +87,7 @@
 <body>
 
 <div class="container">
-    <h2>🏋️ Gym Registration</h2>
+    <h2>Gym Registration</h2>
 
     <form id="registerForm" action="{{ url('regsiterlogic') }}" method="post">
 @csrf
@@ -131,7 +131,7 @@
         </div>
 
         <button type="submit" class="btn">Register</button>
-  <a href="">Already have an account?</a>
+  <a href="{{ url('loginform') }}">Already have an account?</a>
 
     </form>
 </div>

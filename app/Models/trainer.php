@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class trainer extends Model
+
+class trainer extends Authenticatable 
 {
      protected $table='trainer';
      protected $fillable=[
@@ -14,5 +16,8 @@ class trainer extends Model
         'experience',
         'bio',
         'phone',
+        'email',
+        'password'
+
      ];
 }

@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('experience');
             $table->text('bio');
             $table->text('phone');
+            $table->text('email');
+            $table->text('password');
             $table->timestamps();
         });
     }

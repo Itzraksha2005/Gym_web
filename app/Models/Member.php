@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Member extends Model
 {
     protected $table='member';
-    protected $fillable=['name','email','phone','plan','join_date','expiry_date','status','role'];
+    protected $fillable=['name','email','phone','plan','join_date','expiry_date','status','role','password','trainer_id'];
 
     public function getStatusAttribute($value)
 {

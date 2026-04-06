@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\trainer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class TrainerController extends Controller
 {
@@ -120,4 +122,31 @@ class TrainerController extends Controller
       $trainer=trainer::where('id',$id)->first();
       return view('admin.Trainer.addtrainer',compact('trainer'));
     }
+
+
+
+    public function trainer_dashboard(Request $request){
+        // $trainer_id = session('trainer_id');
+         // ya auth()->id()
+        $trainer_id=Auth::guard('trainer')->id();
+        // dd($trainer_id);
+    $trainer = DB::table('trainer')->where('id', $trainer_id)->first();
+    // if ($trainer) {
+    //     echo $trainer->name;
+    // } else {
+    //     echo "Trainer not found";
+    // }
+    $members = DB::table('member')
+        ->where('trainer_id', $trainer_id)
+        ->get();
+
+       return view('admin.Trainer.trainer_dashboard',compact('members','trainer'));
+    }
+
+
+    // public function trainer_dashboard(){
+    //     return view('admin.Trainer.trainer_dashboard');
+    // }
+
+
 }

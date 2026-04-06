@@ -39,7 +39,7 @@
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Name</label>
                             <div class="col-sm-10">
-                                <input type="text" name="name" class="form-control" value="{{ isset($member)? $member->name:'' }}" placeholder="Enter name" required>
+                                <input type="text" name="name" class="form-control" value="{{ isset($member)? $member->name:'' }}" placeholder="Enter name" >
                             </div>
                         </div>
 
@@ -47,7 +47,7 @@
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Email</label>
                             <div class="col-sm-10">
-                                <input type="email" name="email" class="form-control" value="{{ isset($member)? $member->email:'' }}"  placeholder="Enter email" required>
+                                <input type="email" name="email" class="form-control" value="{{ isset($member)? $member->email:'' }}"  placeholder="Enter email" >
                             </div>
                         </div>
 
@@ -55,7 +55,7 @@
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Phone</label>
                             <div class="col-sm-10">
-                                <input type="text" name="phone" class="form-control" value="{{ isset($member)? $member->phone:'' }}"  placeholder="Enter phone number" required>
+                                <input type="text" name="phone" class="form-control" value="{{ isset($member)? $member->phone:'' }}"  placeholder="Enter phone number" >
                             </div>
                         </div>
 
@@ -63,20 +63,41 @@
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Plan</label>
                             <div class="col-sm-10">
-                                <select name="plan" class="form-control" required>
-                                    <option value="">Select Plan</option>
-                                    <option  value="basic" {{ isset($member) &&  $member->plan=='basic' ? 'selected' : '' }}>Basic</option>
-                                    <option  value="premium" {{ isset($member)&&  $member->plan=='premium' ? 'selected' : '' }}>Premium</option>
-                                    <option  value="enterprise" {{ isset($member)&&  $member->plan=='enterprise' ? 'selected' : '' }}>Enterprise</option>
-                                </select>
+                            <select name="plan" class="form-control">
+    <option value="">Select Plan</option>
+    @foreach ($plan as $value)
+        <option value="{{ $value->plan_name }}"
+            {{ old('plan', isset($member) ? $member->plan : '') == $value->plan_name ? 'selected' : '' }}>
+            {{ $value->plan_name }}
+        </option>
+    @endforeach
+</select>
                             </div>
                         </div>
+
+
+                          <!-- Trainer -->
+                          <div class="form-group row mb-3">
+                            <label class="col-sm-2 col-form-label">Trainer</label>
+                            <div class="col-sm-10">
+                            <select name="trainer" class="form-control">
+    <option value="">Select Trainer</option>
+    @foreach ($trainer as $value)
+        <option value="{{ $value->id }}"
+            {{ old('trainer', isset($member) ? $member->trainer_id : '') == $value->name ? 'selected' : '' }}>
+            {{ $value->name }}
+        </option>
+    @endforeach
+</select>
+                            </div>
+                        </div>
+
 
                         <!-- Join Date -->
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Join Date</label>
                             <div class="col-sm-10">
-                                <input type="date" name="join_date" value="{{ isset($member)? $member->join_date:'' }}" class="form-control" required>
+                                <input type="date" name="join_date" value="{{ isset($member)? $member->join_date:'' }}" class="form-control" >
                             </div>
                         </div>
 
@@ -84,7 +105,7 @@
                         <div class="form-group row mb-3">
                             <label class="col-sm-2 col-form-label">Expiry Date</label>
                             <div class="col-sm-10">
-                                <input type="date" name="expiry_date"  value="{{ isset($member)? $member->expiry_date:'' }}" class="form-control" required>
+                                <input type="date" name="expiry_date"  value="{{ isset($member)? $member->expiry_date:'' }}" class="form-control" >
                             </div>
                         </div>
                         <div class="form-group row mb-3">
